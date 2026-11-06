@@ -6,30 +6,30 @@
 <title>Fleet Lifecycle & Budget Planner — Forklifts & Trucks</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F0F4F0;--surface:#fff;--surface2:#E4EDE4;--border:rgba(0,0,0,.10);--border-med:rgba(0,0,0,.18);--text:#1a1917;--muted:#4a5e4a;--faint:#7a8f7a;--red:#c0392b;--red-bg:#fdf1f0;--amber:#B8900A;--amber-bg:#FFFBEA;--green:#1B4D1E;--green-bg:#E4EDE4;--blue:#2D6A30;--blue-bg:#EEF5EE;--purple:#5b3fa8;--purple-bg:#f1effe;--brand:#1B4D1E;--brand-mid:#2D6A30;--brand-light:#EEF5EE;--gold:#F5C200;--gold-dark:#B8900A;--gold-bg:#FFFBEA;--r-sm:6px;--r-md:10px;--r-lg:14px;--sh:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.05);--sh-sm:0 1px 2px rgba(0,0,0,.06)}
+:root{--bg:#EEF4F1;--surface:#fff;--surface2:#E1EDE8;--border:rgba(0,0,0,.10);--border-med:rgba(0,0,0,.18);--text:#1a1917;--muted:#4A5F58;--faint:#788F87;--red:#c0392b;--red-bg:#fdf1f0;--amber:#A39500;--amber-bg:#FFFBD1;--green:#0D5540;--green-bg:#E1EDE8;--blue:#1F6F55;--blue-bg:#ECF5F1;--purple:#5b3fa8;--purple-bg:#f1effe;--brand:#0D5540;--brand-mid:#1F6F55;--brand-light:#ECF5F1;--gold:#FFE900;--gold-dark:#A39500;--gold-bg:#FFFBD1;--r-sm:6px;--r-md:10px;--r-lg:14px;--sh:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.05);--sh-sm:0 1px 2px rgba(0,0,0,.06)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;min-height:100vh}
-.header{background:#1B4D1E;color:#fff;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.header{background:#0D5540;color:#fff;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .header h1{font-size:18px;font-weight:600;letter-spacing:-.3px}
 .header p{font-size:11px;color:rgba(255,255,255,.6);margin-top:2px;font-family:"DM Mono",monospace}
-.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;justify-content:flex-end}
 .pill{font-size:10px;font-family:"DM Mono",monospace;padding:3px 9px;border-radius:20px;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7)}
-.pill.otr{border-color:#F5C200;color:#F5C200}
+.pill.otr{border-color:#FFE900;color:#FFE900}
 .layout{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 65px)}
-.sidebar{background:var(--surface);border-right:3px solid #1B4D1E;padding:16px 0;overflow-y:auto}
+.sidebar{background:var(--surface);border-right:3px solid #0D5540;padding:16px 0;overflow-y:auto}
 .sb-section{padding:0 14px;margin-bottom:20px}
 .sb-label{font-size:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--faint);margin-bottom:6px;padding:0 4px}
 .nav-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--r-sm);cursor:pointer;font-size:12px;color:var(--muted);border:none;background:none;width:100%;text-align:left;transition:all .15s}
-.nav-item:hover{background:#E4EDE4;color:#1B4D1E}
-.nav-item.active{background:#1B4D1E;color:#F5C200;font-weight:600}
+.nav-item:hover{background:#E1EDE8;color:#0D5540}
+.nav-item.active{background:#0D5540;color:#FFE900;font-weight:600}
 .nav-icon{font-size:13px;width:16px;text-align:center}
 .fleet-tab-btns{display:flex;gap:4px;padding:0 14px;margin-bottom:16px}
 .fleet-tab-btn{flex:1;padding:5px 0;font-size:11px;font-family:"DM Sans",sans-serif;border:1px solid var(--border-med);border-radius:var(--r-sm);background:var(--surface);color:var(--muted);cursor:pointer;text-align:center;transition:all .15s}
 .fleet-tab-btn.active{background:var(--text);color:#fff;border-color:var(--text)}
-.kpi-card{background:#E4EDE4;border-radius:var(--r-md);padding:10px 12px;margin-bottom:7px;border-left:3px solid #2D6A30}
+.kpi-card{background:#E1EDE8;border-radius:var(--r-md);padding:10px 12px;margin-bottom:7px;border-left:3px solid #1F6F55}
 .kpi-lbl{font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.5px;margin-bottom:1px}
 .kpi-val{font-size:20px;font-weight:600;letter-spacing:-.5px}
-.kpi-val.red{color:var(--red)}.kpi-val.amber{color:var(--amber)}.kpi-val.green{color:#1B4D1E}
+.kpi-val.red{color:var(--red)}.kpi-val.amber{color:var(--amber)}.kpi-val.green{color:#0D5540}
 .main{padding:20px 24px;overflow:auto}
 .page{display:none}.page.active{display:block}
 .filter-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px;padding:12px 14px;background:var(--surface);border-radius:var(--r-md);border:1px solid var(--border);box-shadow:var(--sh-sm)}
@@ -39,19 +39,19 @@ body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);fon
 .filter-count{margin-left:auto;font-size:11px;color:var(--muted);font-family:"DM Mono",monospace}
 .table-wrap{background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--border);box-shadow:var(--sh);overflow:hidden}
 table{width:100%;border-collapse:collapse;font-size:12px}
-thead tr{background:#E4EDE4;border-bottom:2px solid #2D6A30}
-th{padding:9px 11px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#1B4D1E;white-space:normal;word-break:break-word;cursor:pointer;user-select:none;line-height:1.3}
+thead tr{background:#E1EDE8;border-bottom:2px solid #1F6F55}
+th{padding:9px 11px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#0D5540;white-space:normal;word-break:break-word;cursor:pointer;user-select:none;line-height:1.3}
 th:hover{color:var(--text)}
 td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:middle}
 tbody tr:last-child td{border-bottom:none}
-tbody tr:hover{background:#F0F7F0}
+tbody tr:hover{background:#EEF7F3}
 .unit-id{font-family:"DM Mono",monospace;font-weight:500;font-size:12px}
 .badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:500;white-space:nowrap}
 .badge-red{background:var(--red-bg);color:var(--red)}.badge-amber{background:var(--amber-bg);color:var(--amber)}
-.badge-green{background:#E4EDE4;color:#1B4D1E}
+.badge-green{background:#E1EDE8;color:#0D5540}
 .badge-purple{background:#f1effe;color:#5b21b6;border:1px solid #c4b5fd}
-.badge-teal{background:#e0f2f1;color:#00695c;border:1px solid #80cbc4}
-.badge-ordered{background:#e8f4fd;color:#1565c0;border:1px solid #90caf9;font-weight:600}.badge-blue{background:#EEF5EE;color:#2D6A30}
+.badge-teal{background:#E1EFEA;color:#0D5540;border:1px solid #8FC9B5}
+.badge-ordered{background:#e8f4fd;color:#1565c0;border:1px solid #90caf9;font-weight:600}.badge-blue{background:#ECF5F1;color:#1F6F55}
 .badge-purple{background:var(--purple-bg);color:var(--purple)}.badge-gray{background:var(--surface2);color:var(--muted)}
 .score-wrap{display:flex;align-items:center;gap:5px}
 .score-bars{display:flex;gap:2px;align-items:flex-end;height:14px;width:38px}
@@ -66,13 +66,13 @@ tbody tr:hover{background:#F0F7F0}
 .pg-wrap span{font-size:11px;color:var(--muted);font-family:"DM Mono",monospace}
 .pg-btns{display:flex;gap:5px}
 .pg-btn{padding:4px 12px;font-size:11px;font-family:"DM Sans",sans-serif;border:1px solid var(--border-med);border-radius:var(--r-sm);background:var(--surface);color:var(--text);cursor:pointer;transition:all .15s}
-.pg-btn:hover:not(:disabled){background:#1B4D1E;color:#F5C200;border-color:#1B4D1E}
+.pg-btn:hover:not(:disabled){background:#0D5540;color:#FFE900;border-color:#0D5540}
 .pg-btn:disabled{opacity:.35;cursor:not-allowed}
 .bkpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px}
 .bkpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:14px;box-shadow:var(--sh-sm)}
 .bkpi-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--faint);margin-bottom:3px}
 .bkpi-val{font-size:22px;font-weight:600;letter-spacing:-.5px}
-.bkpi-val.red{color:var(--red)}.bkpi-val.blue{color:#1B4D1E}
+.bkpi-val.red{color:var(--red)}.bkpi-val.blue{color:#0D5540}
 .chart-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;box-shadow:var(--sh);margin-bottom:20px}
 .chart-ttl{font-size:13px;font-weight:600;margin-bottom:16px}
 .bar-chart{display:flex;gap:10px;height:216px;align-items:flex-end;position:relative}
@@ -94,7 +94,7 @@ tbody tr:hover{background:#F0F7F0}
 .cost-input:focus{outline:none;border-color:var(--blue)}
 .w-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .w-lbl{font-size:12px;flex:1;color:var(--muted)}
-.w-slider{flex:2;accent-color:#1B4D1E}
+.w-slider{flex:2;accent-color:#0D5540}
 .w-pct{font-family:"DM Mono",monospace;font-size:12px;font-weight:500;width:34px;text-align:right}
 .ff{margin-bottom:10px}
 .ff label{display:block;font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
@@ -104,34 +104,37 @@ tbody tr:hover{background:#F0F7F0}
 .legend{display:flex;gap:14px;margin-bottom:12px;flex-wrap:wrap}
 .leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
 .leg-dot{width:10px;height:10px;border-radius:2px}
-.lc-bar-wrap{width:100%;height:6px;background:#E4EDE4;border-radius:3px;display:block;overflow:hidden}
+.lc-bar-wrap{width:100%;height:6px;background:#E1EDE8;border-radius:3px;display:block;overflow:hidden}
 .lc-bar-fill{height:100%;border-radius:3px;transition:width .3s}
-.lc-healthy{background:#2D6A30}
-.lc-approach{background:#F5C200}
+.lc-healthy{background:#1F6F55}
+.lc-approach{background:#FFE900}
 .lc-near{background:#e07b00}
 .lc-past{background:#c0392b}
 .lc-pct{font-family:'DM Mono',monospace;font-size:10px;font-weight:600}
-.expand-btn{background:none;border:none;cursor:pointer;color:#1B4D1E;font-size:13px;padding:0 4px;line-height:1;transition:transform .2s}
+.expand-btn{background:none;border:none;cursor:pointer;color:#0D5540;font-size:13px;padding:0 4px;line-height:1;transition:transform .2s}
 .expand-btn.open{transform:rotate(90deg)}
-.yr-band-row{display:none;background:#F0F7F0}
+.yr-band-row{display:none;background:#EEF7F3}
 .yr-band-row.open{display:table-row!important}
 .yr-band-inner{padding:8px 12px 12px 36px}
 .yr-band-table{width:100%;border-collapse:collapse;font-size:11px}
-.yr-band-table th{padding:5px 8px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#1B4D1E;border-bottom:1px solid #C8D8C8}
-.yr-band-table td{padding:5px 8px;border-bottom:1px solid #E4EDE4;font-family:'DM Mono',monospace}
+.yr-band-table th{padding:5px 8px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#0D5540;border-bottom:1px solid #C5D9D1}
+.yr-band-table td{padding:5px 8px;border-bottom:1px solid #E1EDE8;font-family:'DM Mono',monospace}
 .yr-band-table tr:last-child td{border-bottom:none}
 .days-amber{color:var(--amber);font-weight:600}
 .days-red{color:var(--red);font-weight:600}
 .otr-tag{background:var(--purple-bg);color:var(--purple);font-size:9px;padding:1px 4px;border-radius:3px;margin-left:3px}
 .past-due-tag{background:var(--red-bg);color:var(--red);font-size:9px;padding:1px 4px;border-radius:3px;margin-left:3px}
-.section-hdr{font-size:12px;font-weight:700;color:#1B4D1E;text-transform:uppercase;letter-spacing:.5px;margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid #F5C200}
+.section-hdr{font-size:12px;font-weight:700;color:#0D5540;text-transform:uppercase;letter-spacing:.5px;margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid #FFE900}
 </style>
 </head>
 <body>
 <header class="header">
-  <div>
-    <h1 style="display:flex;align-items:center;gap:10px"><span style="background:#F5C200;color:#1B4D1E;font-size:13px;font-weight:800;padding:3px 8px;border-radius:4px;letter-spacing:.5px">McCOY'S</span> Fleet Lifecycle &amp; Budget Planner</h1>
-    <p>2027–2031 Capital Plan &nbsp;|&nbsp; Forklifts: 90 units · 87 stores &nbsp;|&nbsp; Trucks: 114 units · 2026 budget already executed</p>
+  <div style="display:flex;align-items:center;gap:18px">
+    <img src="data:image/png;base64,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" alt="McCoy's Building Supply" style="height:52px;width:auto;display:block;flex-shrink:0">
+    <div>
+      <h1>Fleet Lifecycle &amp; Budget Planner</h1>
+      <p>2027–2031 Capital Plan &nbsp;|&nbsp; Forklifts: 90 units · 87 stores &nbsp;|&nbsp; Trucks: 114 units · 2026 budget already executed</p>
+    </div>
   </div>
   <div class="pills">
     <span class="pill">Trucks: 12 yr / 250–750K mi · Forklifts: 10 yr / 9,000 hr</span>
@@ -170,7 +173,7 @@ tbody tr:hover{background:#F0F7F0}
 <div class="page active" id="page-fleet">
   <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;padding:14px 18px;background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--border);box-shadow:var(--sh-sm)">
     <span style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Fleet:</span>
-    <button id="fleet-tab-fork" onclick="setFleet('fork')" style="padding:7px 20px;font-size:13px;font-family:'DM Sans',sans-serif;font-weight:500;border-radius:var(--r-md);border:1.5px solid #1B4D1E;background:#1B4D1E;color:#F5C200;cursor:pointer">⊞ Forklifts (90)</button>
+    <button id="fleet-tab-fork" onclick="setFleet('fork')" style="padding:7px 20px;font-size:13px;font-family:'DM Sans',sans-serif;font-weight:500;border-radius:var(--r-md);border:1.5px solid #0D5540;background:#0D5540;color:#FFE900;cursor:pointer">⊞ Forklifts (90)</button>
     <button id="fleet-tab-truck" onclick="setFleet('truck')" style="padding:7px 20px;font-size:13px;font-family:'DM Sans',sans-serif;font-weight:500;border-radius:var(--r-md);border:1.5px solid var(--border-med);background:var(--surface);color:var(--text);cursor:pointer">🚛 Trucks (117)</button>
     <button id="fleet-tab-otr" onclick="setFleet('otr')" style="padding:7px 20px;font-size:13px;font-family:'DM Sans',sans-serif;font-weight:500;border-radius:var(--r-md);border:1.5px solid var(--border-med);background:var(--surface);color:var(--text);cursor:pointer">🛣 OTR Trucks (7)</button>
     <button 
@@ -191,8 +194,8 @@ tbody tr:hover{background:#F0F7F0}
       <span class="filter-count" id="ff-count"></span>
     </div>
     <div class="legend">
-      <div class="leg-item"><div class="leg-dot" style="background:#2D6A30"></div>Hours score</div>
-      <div class="leg-item"><div class="leg-dot" style="background:#4A8C50"></div>Age score</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#1F6F55"></div>Hours score</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#4F9D83"></div>Age score</div>
       <div class="leg-item"><div class="leg-dot" style="background:#BA7517"></div>Cost/hr score</div>
     </div>
     <div class="table-wrap">
@@ -385,7 +388,7 @@ tbody tr:hover{background:#F0F7F0}
       </table>
     </div>
     <div style="margin-top:16px;padding:12px 16px;background:var(--surface2);border-radius:var(--r-md);font-size:11px;color:var(--muted)">
-      <strong style="color:#1B4D1E">Note:</strong> These units are tracked here for visibility but are <strong>excluded from all budget projections</strong>.
+      <strong style="color:#0D5540">Note:</strong> These units are tracked here for visibility but are <strong>excluded from all budget projections</strong>.
     </div>
   </div>
 </div>
@@ -394,8 +397,8 @@ tbody tr:hover{background:#F0F7F0}
 <div class="page" id="page-budget">
 
   <!-- EXECUTIVE SUMMARY STRIP -->
-  <div id="exec-summary-strip" style="background:linear-gradient(135deg,#1B4D1E 0%,#2D6A30 100%);color:#fff;border-radius:12px;padding:20px 24px;margin-bottom:24px">
-    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:#F5C200;margin-bottom:8px">Fleet Capital Summary — Base Plan</div>
+  <div id="exec-summary-strip" style="background:linear-gradient(135deg,#0D5540 0%,#1F6F55 100%);color:#fff;border-radius:12px;padding:20px 24px;margin-bottom:24px">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:#FFE900;margin-bottom:8px">Fleet Capital Summary — Base Plan</div>
     <p id="exec-summary-text" style="font-size:13px;line-height:1.6;color:rgba(255,255,255,.9);margin:0"></p>
   </div>
 
@@ -417,9 +420,9 @@ tbody tr:hover{background:#F0F7F0}
   <div class="chart-card">
     <div class="chart-ttl">Combined Fleet Budget — 2027–2031 (2026 already executed)</div>
     <div style="display:flex;gap:16px;margin-bottom:12px;font-size:11px;color:var(--muted);flex-wrap:wrap">
-      <span style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;border-radius:2px;background:#2D6A30;display:inline-block"></span>Forklifts</span>
-      <span style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;border-radius:2px;background:#F5C200;border:1px solid #B8900A;display:inline-block"></span>Trucks</span>
-      <span style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;border-radius:2px;background:#2D8A6A;display:inline-block"></span>TMFLs</span>
+      <span style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;border-radius:2px;background:#1F6F55;display:inline-block"></span>Forklifts</span>
+      <span style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;border-radius:2px;background:#FFE900;border:1px solid #A39500;display:inline-block"></span>Trucks</span>
+      <span style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;border-radius:2px;background:#2E9A78;display:inline-block"></span>TMFLs</span>
       <span style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;border-radius:2px;background:#7B5EA7;display:inline-block"></span>Pickups &amp; Vans</span>
     </div>
     <div class="bar-chart" id="combined-chart" style="height:200px"></div>
@@ -462,10 +465,10 @@ tbody tr:hover{background:#F0F7F0}
 <div class="page" id="page-candidates">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
     <div>
-      <h2 style="font-size:18px;font-weight:700;color:#1B4D1E;margin:0">2027 Replacement Candidates</h2>
+      <h2 style="font-size:18px;font-weight:700;color:#0D5540;margin:0">2027 Replacement Candidates</h2>
       <div style="font-size:12px;color:var(--muted);margin-top:4px">All assets projecting to lifecycle threshold in 2027 — across all fleet types. Excludes 2026 Planned/Early Purchase tab.</div>
     </div>
-    <button onclick="downloadCandidatesCSV()" style="padding:8px 16px;background:#1B4D1E;color:#F5C200;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif">⬇ Download CSV</button>
+    <button onclick="downloadCandidatesCSV()" style="padding:8px 16px;background:#0D5540;color:#FFE900;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif">⬇ Download CSV</button>
   </div>
 
   <!-- Summary KPIs -->
@@ -523,10 +526,10 @@ tbody tr:hover{background:#F0F7F0}
 <div class="page" id="page-cashflow">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
     <div>
-      <h2 style="font-size:18px;font-weight:700;color:#1B4D1E;margin:0">2027 Cash Flow &amp; Depreciation Schedule</h2>
+      <h2 style="font-size:18px;font-weight:700;color:#0D5540;margin:0">2027 Cash Flow &amp; Depreciation Schedule</h2>
       <div style="font-size:12px;color:var(--muted);margin-top:4px">Straight-line depreciation to $0. Trucks/OTR/Pickups: 5-year · Forklifts/TMFLs: 7-year. Depreciation begins month after delivery.</div>
     </div>
-    <button onclick="downloadCashflowCSV()" style="padding:8px 16px;background:#1B4D1E;color:#F5C200;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif">⬇ Download CSV</button>
+    <button onclick="downloadCashflowCSV()" style="padding:8px 16px;background:#0D5540;color:#FFE900;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif">⬇ Download CSV</button>
   </div>
 
   <!-- Summary KPIs -->
@@ -555,7 +558,7 @@ tbody tr:hover{background:#F0F7F0}
       <p class="s-desc">Edit cost, hours threshold, and age cap per forklift type. Changes update scoring and budget projections instantly.</p>
       <div style="overflow-x:auto">
         <table style="width:100%;font-size:12px;border-collapse:collapse">
-          <thead><tr style="background:#E4EDE4;border-bottom:2px solid #2D6A30">
+          <thead><tr style="background:#E1EDE8;border-bottom:2px solid #1F6F55">
             <th style="padding:7px 10px;text-align:left;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Asset Type</th>
             <th style="padding:7px 10px;text-align:right;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Replace Cost ($)</th>
             <th style="padding:7px 10px;text-align:right;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Hours Threshold</th>
@@ -585,7 +588,7 @@ tbody tr:hover{background:#F0F7F0}
       <p class="s-desc">Edit replacement cost and age cap per truck type. Mileage threshold reflects each type's tier — Standard, Extended, or OTR. Changes update scoring and budget projections instantly.</p>
       <div style="overflow-x:auto">
         <table style="width:100%;font-size:12px;border-collapse:collapse">
-          <thead><tr style="background:#E4EDE4;border-bottom:2px solid #2D6A30">
+          <thead><tr style="background:#E1EDE8;border-bottom:2px solid #1F6F55">
             <th style="padding:7px 10px;text-align:left;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Truck Type</th>
             <th style="padding:7px 10px;text-align:right;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Replace Cost ($)</th>
             <th style="padding:7px 10px;text-align:right;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Mileage Threshold</th>
@@ -947,12 +950,12 @@ function buildYrBand(id, type, containerId){
     // 24-month maintenance reduction
     const maintReduction24=(premium/12)*24;
     const offsetPct=Math.min(100,Math.round(maintReduction24/depr24*100));
-    paybackHtml=`<div style="background:#FFF8E7;border:1px solid #F5C200;border-radius:6px;padding:10px 14px;margin-bottom:10px;font-size:11px">
-      <div style="font-weight:600;color:#1B4D1E;margin-bottom:6px">Replacement Economics (24-Month View)</div>
+    paybackHtml=`<div style="background:#FFF8E7;border:1px solid #FFE900;border-radius:6px;padding:10px 14px;margin-bottom:10px;font-size:11px">
+      <div style="font-weight:600;color:#0D5540;margin-bottom:6px">Replacement Economics (24-Month View)</div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px">
         <div style="background:#fff;border-radius:4px;padding:6px 8px">
           <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">Est. 24-Month Maint. Reduction</div>
-          <div style="font-family:'DM Mono',monospace;font-weight:700;color:#1B4D1E;font-size:13px">$${Math.round(maintReduction24).toLocaleString()}</div>
+          <div style="font-family:'DM Mono',monospace;font-weight:700;color:#0D5540;font-size:13px">$${Math.round(maintReduction24).toLocaleString()}</div>
           <div style="font-size:9px;color:var(--muted)">vs lifecycle-exposed peer</div>
         </div>
         <div style="background:#fff;border-radius:4px;padding:6px 8px">
@@ -962,7 +965,7 @@ function buildYrBand(id, type, containerId){
         </div>
         <div style="background:#fff;border-radius:4px;padding:6px 8px">
           <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">Maint. Reduction Offsets Depr.</div>
-          <div style="font-family:'DM Mono',monospace;font-weight:700;color:${offsetPct>=50?'#1B4D1E':'#e07b00'};font-size:13px">${offsetPct}%</div>
+          <div style="font-family:'DM Mono',monospace;font-weight:700;color:${offsetPct>=50?'#0D5540':'#e07b00'};font-size:13px">${offsetPct}%</div>
           <div style="font-size:9px;color:var(--muted)">of 24-month depreciation</div>
         </div>
       </div>
@@ -977,12 +980,12 @@ function buildYrBand(id, type, containerId){
     if(futil){
       const fmt_vs=(v,label)=>{
         const pct=Math.round(v*100);
-        const col=pct>=0?'#1B4D1E':'#c0392b';
+        const col=pct>=0?'#0D5540':'#c0392b';
         const arrow=pct>=0?'▲':'▼';
         return `<span style="font-size:9px;color:${col}">${arrow}${Math.abs(pct)}% vs co. avg</span>`;
       };
-      forkUtilHtml=`<div style="background:#f0f7f0;border:1px solid #c8e0c8;border-radius:6px;padding:10px 14px;margin-bottom:10px">
-        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#1B4D1E;margin-bottom:8px">Utilization Metrics (YTD 2026)</div>
+      forkUtilHtml=`<div style="background:#EEF7F3;border:1px solid #C5E0D5;border-radius:6px;padding:10px 14px;margin-bottom:10px">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#0D5540;margin-bottom:8px">Utilization Metrics (YTD 2026)</div>
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
           <div style="background:#fff;border-radius:4px;padding:6px 8px">
             <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px">Hours Per Day (HPD)</div>
@@ -992,7 +995,7 @@ function buildYrBand(id, type, containerId){
           </div>
           <div style="background:#fff;border-radius:4px;padding:6px 8px">
             <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px">vs Co. Avg HPD</div>
-            <div style="font-family:'DM Mono',monospace;font-weight:700;font-size:13px;color:${futil.vsCoAvgHpd>=0?'#1B4D1E':'#c0392b'}">${futil.vsCoAvgHpd>=0?'+':''}${(futil.vsCoAvgHpd*100).toFixed(1)}%</div>
+            <div style="font-family:'DM Mono',monospace;font-weight:700;font-size:13px;color:${futil.vsCoAvgHpd>=0?'#0D5540':'#c0392b'}">${futil.vsCoAvgHpd>=0?'+':''}${(futil.vsCoAvgHpd*100).toFixed(1)}%</div>
             <div style="font-size:9px;color:var(--muted)">vs company average</div>
           </div>
           <div style="background:#fff;border-radius:4px;padding:6px 8px">
@@ -1002,7 +1005,7 @@ function buildYrBand(id, type, containerId){
           </div>
           <div style="background:#fff;border-radius:4px;padding:6px 8px">
             <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px">vs Co. Avg YT/Day</div>
-            <div style="font-family:'DM Mono',monospace;font-weight:700;font-size:13px;color:${futil.vsCoAvgYt>=0?'#1B4D1E':'#c0392b'}">${futil.vsCoAvgYt>=0?'+':''}${(futil.vsCoAvgYt*100).toFixed(1)}%</div>
+            <div style="font-family:'DM Mono',monospace;font-weight:700;font-size:13px;color:${futil.vsCoAvgYt>=0?'#0D5540':'#c0392b'}">${futil.vsCoAvgYt>=0?'+':''}${(futil.vsCoAvgYt*100).toFixed(1)}%</div>
             <div style="font-size:9px;color:var(--muted)">vs company average</div>
           </div>
         </div>
@@ -1027,18 +1030,18 @@ function buildYrBand(id, type, containerId){
         const pct=Math.round(v*100);
         const avg_pct=Math.round(avg_v*100);
         const diff=pct-avg_pct;
-        const col=diff>=0?'#1B4D1E':'#c0392b';
+        const col=diff>=0?'#0D5540':'#c0392b';
         const arrow=diff>=0?'▲':'▼';
         return `<span style="font-family:'DM Mono',monospace;font-weight:700">${pct}%</span> <span style="font-size:9px;color:${col}">${arrow}${Math.abs(diff)}pp vs ${avg_pct}% avg</span>`;
       };
       const fmt_num=(v,avg_v,dec=2)=>{
         const diff=v-avg_v;
-        const col=diff>=0?'#1B4D1E':'#c0392b';
+        const col=diff>=0?'#0D5540':'#c0392b';
         const arrow=diff>=0?'▲':'▼';
         return `<span style="font-family:'DM Mono',monospace;font-weight:700">${v.toFixed(dec)}</span> <span style="font-size:9px;color:${col}">${arrow}${Math.abs(diff).toFixed(dec)} vs ${avg_v.toFixed(dec)} avg</span>`;
       };
-      utilHtml=`<div style="background:#f0f7f0;border:1px solid #c8e0c8;border-radius:6px;padding:10px 14px;margin-bottom:10px">
-        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#1B4D1E;margin-bottom:8px">Utilization Metrics (YTD 2026)</div>
+      utilHtml=`<div style="background:#EEF7F3;border:1px solid #C5E0D5;border-radius:6px;padding:10px 14px;margin-bottom:10px">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#0D5540;margin-bottom:8px">Utilization Metrics (YTD 2026)</div>
         <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
           <div style="background:#fff;border-radius:4px;padding:6px 8px">
             <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px">Time Away Util</div>
@@ -1142,12 +1145,12 @@ function setFleet(fleet){
   const tBtn2=document.getElementById('fleet-tab-tmfl');
   const pvBtn=document.getElementById('fleet-tab-pv');
   const oBtn=document.getElementById('fleet-tab-otr');
-  if(fBtn){fBtn.style.background=fleet==='fork'?'#1B4D1E':'var(--surface)';fBtn.style.color=fleet==='fork'?'#F5C200':'var(--text)';fBtn.style.borderColor=fleet==='fork'?'#1B4D1E':'var(--border-med)';}
-  if(tBtn){tBtn.style.background=fleet==='truck'?'#2D6A30':'var(--surface)';tBtn.style.color=fleet==='truck'?'#F5C200':'var(--text)';tBtn.style.borderColor=fleet==='truck'?'#2D6A30':'var(--border-med)';}
-  if(oBtn){oBtn.style.background=fleet==='otr'?'#2D6A30':'var(--surface)';oBtn.style.color=fleet==='otr'?'#F5C200':'var(--text)';oBtn.style.borderColor=fleet==='otr'?'#2D6A30':'var(--border-med)';}
-  if(pBtn){pBtn.style.background=fleet==='planned'?'#1B4D1E':'var(--surface)';pBtn.style.color=fleet==='planned'?'#F5C200':'var(--text)';pBtn.style.borderColor=fleet==='planned'?'#1B4D1E':'var(--border-med)';}
-  if(tBtn2){tBtn2.style.background=fleet==='tmfl'?'#1B4D1E':'var(--surface)';tBtn2.style.color=fleet==='tmfl'?'#F5C200':'var(--text)';tBtn2.style.borderColor=fleet==='tmfl'?'#1B4D1E':'var(--border-med)';}
-  if(pvBtn){pvBtn.style.background=fleet==='pv'?'#1B4D1E':'var(--surface)';pvBtn.style.color=fleet==='pv'?'#F5C200':'var(--text)';pvBtn.style.borderColor=fleet==='pv'?'#1B4D1E':'var(--border-med)';}
+  if(fBtn){fBtn.style.background=fleet==='fork'?'#0D5540':'var(--surface)';fBtn.style.color=fleet==='fork'?'#FFE900':'var(--text)';fBtn.style.borderColor=fleet==='fork'?'#0D5540':'var(--border-med)';}
+  if(tBtn){tBtn.style.background=fleet==='truck'?'#1F6F55':'var(--surface)';tBtn.style.color=fleet==='truck'?'#FFE900':'var(--text)';tBtn.style.borderColor=fleet==='truck'?'#1F6F55':'var(--border-med)';}
+  if(oBtn){oBtn.style.background=fleet==='otr'?'#1F6F55':'var(--surface)';oBtn.style.color=fleet==='otr'?'#FFE900':'var(--text)';oBtn.style.borderColor=fleet==='otr'?'#1F6F55':'var(--border-med)';}
+  if(pBtn){pBtn.style.background=fleet==='planned'?'#0D5540':'var(--surface)';pBtn.style.color=fleet==='planned'?'#FFE900':'var(--text)';pBtn.style.borderColor=fleet==='planned'?'#0D5540':'var(--border-med)';}
+  if(tBtn2){tBtn2.style.background=fleet==='tmfl'?'#0D5540':'var(--surface)';tBtn2.style.color=fleet==='tmfl'?'#FFE900':'var(--text)';tBtn2.style.borderColor=fleet==='tmfl'?'#0D5540':'var(--border-med)';}
+  if(pvBtn){pvBtn.style.background=fleet==='pv'?'#0D5540':'var(--surface)';pvBtn.style.color=fleet==='pv'?'#FFE900':'var(--text)';pvBtn.style.borderColor=fleet==='pv'?'#0D5540':'var(--border-med)';}
   document.getElementById('fork-fleet-section').style.display=fleet==='fork'?'':'none';
   document.getElementById('truck-fleet-section').style.display=fleet==='truck'?'':'none';
   const os=document.getElementById('otr-fleet-section');
@@ -1290,7 +1293,7 @@ function renderForkFleet(){
   tbody.innerHTML='';
   data.slice(forkPg*PAGE,(forkPg+1)*PAGE).forEach(a=>{
     const s=forkScore(a),p=forkPrio(a);
-    const sc=p.lbl==='Replace Now'?'#c0392b':p.lbl==='Plan Soon'?'#b45309':'#1e6e3e';
+    const sc=p.lbl==='Replace Now'?'#c0392b':p.lbl==='Plan Soon'?'#b45309':'#1F6F55';
     const py=forkProjYr(a);
     const th=s.th;
     const hD=th.otr?fmt(a.miles)+' mi':fmt(a.miles)+' hr';
@@ -1302,7 +1305,7 @@ function renderForkFleet(){
       <td style="width:3%;text-align:center"><button class="expand-btn" data-id="${a.id}" data-type="${a.type}" data-band="yb-f-${a.id}" onclick="toggleRow(this,this.dataset.id,this.dataset.type,this.dataset.band)" title="Year band detail">▶</button></td>
       <td><span class="unit-id">${xe(a.name)}</span>${a.note?`<br><span style="font-size:9px;color:#c0392b;font-weight:600">⚠ ${xe(a.note)}</span>`:``}</td>
       <td>${xe(a.store)}</td>
-      <td style="font-size:11px;color:#1B4D1E;font-weight:500">${xe(STORE_REGION[a.store]||'—')}</td>
+      <td style="font-size:11px;color:#0D5540;font-weight:500">${xe(STORE_REGION[a.store]||'—')}</td>
       <td style="font-size:11px">${xe(a.type)}</td><td>${a.year}</td>
       <td style="color:${s.overAge?'#c0392b':'var(--muted)'};">${s.age.toFixed(1)}yr</td>
       <td><div class="mi-cell"><div class="mi-main" style="color:${hC}">${hD}</div><div class="mi-thresh">/ ${tD}</div><div class="mi-bar-wrap"><div class="mi-bar-fill" style="width:${hPct}%;background:${sc}"></div></div></div></td>
@@ -1314,7 +1317,7 @@ function renderForkFleet(){
       <td style="font-family:'DM Mono',monospace;font-size:11px">${(()=>{const s=SPEND_DATA[a.id];return s?'$'+Math.round(s.avgMonthly).toLocaleString()+'/mo':'—';})()}</td>
       <td style="font-size:11px">${(()=>{const s=SPEND_DATA[a.id];return s?fmtDays(s.avgDays,a.type):'—';})()}</td>
       <td style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted)">${(()=>{const s=SPEND_DATA[a.id];return s?s.woCount:'—';})()}</td>
-      <td><div class="score-wrap"><div class="score-bars"><div class="score-seg" style="height:${s.hS}%;background:#2D6A30"></div><div class="score-seg" style="height:${s.aS}%;background:#4A8C50"></div><div class="score-seg" style="height:${s.cS}%;background:#BA7517"></div></div><span class="score-num" style="color:${sc}">${s.tot}</span></div></td>
+      <td><div class="score-wrap"><div class="score-bars"><div class="score-seg" style="height:${s.hS}%;background:#1F6F55"></div><div class="score-seg" style="height:${s.aS}%;background:#4F9D83"></div><div class="score-seg" style="height:${s.cS}%;background:#BA7517"></div></div><span class="score-num" style="color:${sc}">${s.tot}</span></div></td>
       <td>${renderLcBar(getForkLcExposure(a))}</td>
       <td style="font-family:'DM Mono',monospace;font-weight:600;color:${py<=CURR?'var(--red)':py<=PLAN_START+3?'var(--amber)':'var(--text)'}">${py}</td>
       <td>${(()=>{const dc=FORK_DELAY_UNIT[a.id];if(dc===undefined||dc===null)return'<span style="color:var(--faint);font-size:11px">—</span>';const floored=Math.max(0,Math.round(dc));if(floored===0)return'<span style="color:var(--faint);font-size:11px">—</span>';return'<span style="font-family:DM Mono,monospace;font-size:11px;font-weight:600;color:#c0392b">+$'+floored.toLocaleString()+'</span><span style="font-size:9px;color:var(--muted)">/yr</span>';})()}</td>
@@ -1400,11 +1403,11 @@ function renderTruckFleet(){
       <td style="width:3%;text-align:center"><button class="expand-btn" data-id="${a.id}" data-type="${a.type}" data-band="yb-t-${a.id}" onclick="toggleRow(this,this.dataset.id,this.dataset.type,this.dataset.band)" title="Year band detail">▶</button></td>
       <td><span class="unit-id">${xe(a.name)}</span>${isOTR?'<span class="otr-tag">OTR</span>':''}${a.note?`<br><span style="font-size:9px;color:#c0392b;font-weight:600">⚠ ${xe(a.note)}</span>`:``}</td>
       <td>${xe(a.store)}</td>
-      <td style="font-size:11px;color:#1B4D1E;font-weight:500">${xe(STORE_REGION[a.store]||'—')}</td>
+      <td style="font-size:11px;color:#0D5540;font-weight:500">${xe(STORE_REGION[a.store]||'—')}</td>
       <td style="font-size:11px">${xe(a.type)}</td><td style="font-size:11px">${xe(a.mfr)}</td>
       <td>${a.year}</td>
       <td style="font-family:'DM Mono',monospace;font-size:11px">${a.ageMo.toFixed(1)}</td>
-      <td><div class="mi-cell"><div class="mi-main" style="color:${miC}">${fmt(a.currentMiles)}</div><div class="mi-thresh">/ ${fmt(effMiles)}</div><div class="mi-bar-wrap"><div class="mi-bar-fill" style="width:${miPct}%;background:${ts.overMiles?'var(--red)':miPct>=80?'var(--amber)':'#1D9E75'}"></div></div></div></td>
+      <td><div class="mi-cell"><div class="mi-main" style="color:${miC}">${fmt(a.currentMiles)}</div><div class="mi-thresh">/ ${fmt(effMiles)}</div><div class="mi-bar-wrap"><div class="mi-bar-fill" style="width:${miPct}%;background:${ts.overMiles?'var(--red)':miPct>=80?'var(--amber)':'#2E9A78'}"></div></div></div></td>
       <td style="font-family:'DM Mono',monospace;font-weight:500">
         <span style="color:${a.cpm>2?'var(--red)':a.cpm>1?'var(--amber)':'var(--text)'}">$${a.cpm.toFixed(4)}</span>
         ${a.excessiveCost?'<span class="badge badge-red" style="font-size:9px;margin-left:3px">⚠ '+a.costVsAvgPct+'% > avg</span>':''}
@@ -1584,7 +1587,7 @@ function renderTmflFleet(){
     const tp=getTmflPrio(a);
     const yrC=py<=PLAN_START?'var(--red)':py===PLAN_START+1?'var(--amber)':'var(--text)';
     const cph=a.miles>0&&a.adjLifetime>0?a.adjLifetime/a.miles:0;
-    const hrsDisp=a.miles>0?`<div class="mi-cell"><div class="mi-main" style="color:${exp.hrsPct>=100?'var(--red)':exp.hrsPct>=80?'var(--amber)':'var(--text)'}">${fmt(a.miles)}</div><div class="mi-thresh">/ ${fmt(TMFL_HRS_LC)}</div><div class="mi-bar-wrap"><div class="mi-bar-fill" style="width:${Math.min(100,exp.hrsPct)}%;background:${exp.hrsPct>=100?'var(--red)':exp.hrsPct>=80?'var(--amber)':'#1D9E75'}"></div></div></div>`:'<span style="color:var(--faint);font-size:11px">Pending</span>';
+    const hrsDisp=a.miles>0?`<div class="mi-cell"><div class="mi-main" style="color:${exp.hrsPct>=100?'var(--red)':exp.hrsPct>=80?'var(--amber)':'var(--text)'}">${fmt(a.miles)}</div><div class="mi-thresh">/ ${fmt(TMFL_HRS_LC)}</div><div class="mi-bar-wrap"><div class="mi-bar-fill" style="width:${Math.min(100,exp.hrsPct)}%;background:${exp.hrsPct>=100?'var(--red)':exp.hrsPct>=80?'var(--amber)':'#2E9A78'}"></div></div></div>`:'<span style="color:var(--faint);font-size:11px">Pending</span>';
     const miDisp='~'+fmt(a.estCarrierMi)+' / '+fmt(TMFL_CARRIER_MI_LC);
     const tr=document.createElement('tr');
     tr.style.borderBottom='1px solid var(--border)';
@@ -1592,7 +1595,7 @@ function renderTmflFleet(){
       <td style="width:3%;text-align:center"><button class="expand-btn" data-id="${a.id}" data-type="${a.type}" data-band="yb-tm-${a.id}" onclick="toggleRow(this,this.dataset.id,this.dataset.type,this.dataset.band)">▶</button></td>
       <td><span class="unit-id">${xe(a.name)}</span></td>
       <td>${xe(a.store)}</td>
-      <td style="font-size:11px;color:#1B4D1E;font-weight:500">${xe(STORE_REGION[a.store]||'—')}</td>
+      <td style="font-size:11px;color:#0D5540;font-weight:500">${xe(STORE_REGION[a.store]||'—')}</td>
       <td style="font-size:11px">${xe(a.type)}</td>
       <td style="font-family:'DM Mono',monospace;font-size:11px">${a.year}</td>
       <td style="font-size:11px"><span style="font-family:'DM Mono',monospace">${(a.ageMo/12).toFixed(1)}yr</span><br><span style="font-size:9px;color:var(--muted)">${a.ageMo.toFixed(0)} mo</span></td>
@@ -1631,13 +1634,13 @@ function renderPvFleet(){
     const yrC=py<=PLAN_START?'var(--red)':py===PLAN_START+1?'var(--amber)':'var(--text)';
     const miPct=Math.min(100,Math.round(a.currentMiles/miLC*100));
     const miC=a.currentMiles>=miLC?'var(--red)':miPct>=80?'var(--amber)':'var(--text)';
-    const miDisp=a.currentMiles>0?`<div class="mi-cell"><div class="mi-main" style="color:${miC}">${fmt(a.currentMiles)}</div><div class="mi-thresh">/ ${fmt(miLC)}</div><div class="mi-bar-wrap"><div class="mi-bar-fill" style="width:${miPct}%;background:${a.currentMiles>=miLC?'var(--red)':miPct>=80?'var(--amber)':'#1D9E75'}"></div></div></div>`:'<span style="color:var(--faint);font-size:11px">Pending</span>';
+    const miDisp=a.currentMiles>0?`<div class="mi-cell"><div class="mi-main" style="color:${miC}">${fmt(a.currentMiles)}</div><div class="mi-thresh">/ ${fmt(miLC)}</div><div class="mi-bar-wrap"><div class="mi-bar-fill" style="width:${miPct}%;background:${a.currentMiles>=miLC?'var(--red)':miPct>=80?'var(--amber)':'#2E9A78'}"></div></div></div>`:'<span style="color:var(--faint);font-size:11px">Pending</span>';
     const tr=document.createElement('tr');
     tr.style.borderBottom='1px solid var(--border)';
     tr.innerHTML=`
       <td><span class="unit-id">${xe(a.name)}</span></td>
       <td>${xe(a.store)}</td>
-      <td style="font-size:11px;color:#1B4D1E;font-weight:500">${xe(STORE_REGION[a.store]||'—')}</td>
+      <td style="font-size:11px;color:#0D5540;font-weight:500">${xe(STORE_REGION[a.store]||'—')}</td>
       <td style="font-size:11px">${xe(a.type)}</td>
       <td style="font-size:11px;color:var(--muted)">${xe(a.mfr||'—')}</td>
       <td style="font-family:'DM Mono',monospace;font-size:11px">${a.year}</td>
@@ -1730,23 +1733,23 @@ function renderBudget(){
       const y=Math.round((1-f)*BAR_H); // px from top of bar area
       // Grid line
       const line=document.createElement('div');
-      line.style.cssText='position:absolute;left:'+AXIS_W+'px;right:0;top:'+y+'px;border-top:1px dashed '+(f===0?'transparent':'#C8D8C8')+';pointer-events:none';
+      line.style.cssText='position:absolute;left:'+AXIS_W+'px;right:0;top:'+y+'px;border-top:1px dashed '+(f===0?'transparent':'#C5D9D1')+';pointer-events:none';
       el.appendChild(line);
       // Axis label
       if(f>0){
         const lbl=document.createElement('div');
-        lbl.style.cssText='position:absolute;left:0;width:'+(AXIS_W-6)+'px;top:'+y+'px;transform:translateY(-50%);font-size:9px;color:#4a5e4a;text-align:right;line-height:1';
+        lbl.style.cssText='position:absolute;left:0;width:'+(AXIS_W-6)+'px;top:'+y+'px;transform:translateY(-50%);font-size:9px;color:#4A5F58;text-align:right;line-height:1';
         lbl.textContent=fmtM(maxT*f);
         el.appendChild(lbl);
       }
     });
     // Baseline
     const base=document.createElement('div');
-    base.style.cssText='position:absolute;left:'+AXIS_W+'px;right:0;top:'+BAR_H+'px;height:2px;background:#1B4D1E';
+    base.style.cssText='position:absolute;left:'+AXIS_W+'px;right:0;top:'+BAR_H+'px;height:2px;background:#0D5540';
     el.appendChild(base);
     // Left axis line
     const axLine=document.createElement('div');
-    axLine.style.cssText='position:absolute;left:'+AXIS_W+'px;top:0;width:1px;height:'+BAR_H+'px;background:#C8D8C8';
+    axLine.style.cssText='position:absolute;left:'+AXIS_W+'px;top:0;width:1px;height:'+BAR_H+'px;background:#C5D9D1';
     el.appendChild(axLine);
     // Bars
     const n=totals.length;
@@ -1756,10 +1759,10 @@ function renderBudget(){
     barsDiv.style.cssText='position:absolute;left:'+(AXIS_W+4)+'px;right:4px;top:0;height:'+BAR_H+'px;display:flex;align-items:flex-end;gap:'+gap+'px';
     totals.forEach((v,i)=>{
       const px=Math.max(Math.round(v/maxT*BAR_H),3);
-      const col=v>maxT*.75?'#c0392b':v>maxT*.5?'#B8900A':col1||'#2D6A30';
+      const col=v>maxT*.75?'#c0392b':v>maxT*.5?'#A39500':col1||'#1F6F55';
       const g=document.createElement('div');
       g.style.cssText='flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px';
-      g.innerHTML='<div style="font-size:10px;font-weight:700;color:#1B4D1E;font-family:DM Mono,monospace;white-space:nowrap">'+fmtM(v)+'</div>'+
+      g.innerHTML='<div style="font-size:10px;font-weight:700;color:#0D5540;font-family:DM Mono,monospace;white-space:nowrap">'+fmtM(v)+'</div>'+
         '<div style="width:80%;height:'+px+'px;background:'+col+';border-radius:4px 4px 0 0"></div>';
       barsDiv.appendChild(g);
     });
@@ -1769,15 +1772,15 @@ function renderBudget(){
     yrDiv.style.cssText='position:absolute;left:'+(AXIS_W+4)+'px;right:4px;top:'+(BAR_H+4)+'px;display:flex;gap:'+gap+'px';
     totals.forEach((v,i)=>{
       const lbl=document.createElement('div');
-      lbl.style.cssText='flex:1;text-align:center;font-size:11px;font-weight:600;color:#1B4D1E;font-family:DM Mono,monospace';
+      lbl.style.cssText='flex:1;text-align:center;font-size:11px;font-weight:600;color:#0D5540;font-family:DM Mono,monospace';
       lbl.textContent=PLAN_START+i;
       yrDiv.appendChild(lbl);
     });
     el.appendChild(yrDiv);
   }
-  drawBar('fork-chart',fTotals,'#1B4D1E');
-  drawBar('truck-chart',tTotals,'#F5C200');
-  if(document.getElementById('tmfl-chart'))drawBar('tmfl-chart',tmflTotals,'#2D8A6A');
+  drawBar('fork-chart',fTotals,'#0D5540');
+  drawBar('truck-chart',tTotals,'#FFE900');
+  if(document.getElementById('tmfl-chart'))drawBar('tmfl-chart',tmflTotals,'#2E9A78');
   if(document.getElementById('pv-chart'))drawBar('pv-chart',pvTotals,'#7B5EA7');
 
   // Combined stacked bars
@@ -1791,20 +1794,20 @@ function renderBudget(){
   [0,0.25,0.5,0.75,1].forEach(f=>{
     const y=Math.round((1-f)*BAR_H2);
     const line=document.createElement('div');
-    line.style.cssText='position:absolute;left:'+AXIS_W2+'px;right:0;top:'+y+'px;border-top:1px dashed '+(f===0?'transparent':'#C8D8C8')+';pointer-events:none';
+    line.style.cssText='position:absolute;left:'+AXIS_W2+'px;right:0;top:'+y+'px;border-top:1px dashed '+(f===0?'transparent':'#C5D9D1')+';pointer-events:none';
     cEl.appendChild(line);
     if(f>0){
       const lbl=document.createElement('div');
-      lbl.style.cssText='position:absolute;left:0;width:'+(AXIS_W2-6)+'px;top:'+y+'px;transform:translateY(-50%);font-size:9px;color:#4a5e4a;text-align:right;line-height:1';
+      lbl.style.cssText='position:absolute;left:0;width:'+(AXIS_W2-6)+'px;top:'+y+'px;transform:translateY(-50%);font-size:9px;color:#4A5F58;text-align:right;line-height:1';
       lbl.textContent=fmtM(maxC*f);
       cEl.appendChild(lbl);
     }
   });
   const cBase=document.createElement('div');
-  cBase.style.cssText='position:absolute;left:'+AXIS_W2+'px;right:0;top:'+BAR_H2+'px;height:2px;background:#1B4D1E';
+  cBase.style.cssText='position:absolute;left:'+AXIS_W2+'px;right:0;top:'+BAR_H2+'px;height:2px;background:#0D5540';
   cEl.appendChild(cBase);
   const cAxLine=document.createElement('div');
-  cAxLine.style.cssText='position:absolute;left:'+AXIS_W2+'px;top:0;width:1px;height:'+BAR_H2+'px;background:#C8D8C8';
+  cAxLine.style.cssText='position:absolute;left:'+AXIS_W2+'px;top:0;width:1px;height:'+BAR_H2+'px;background:#C5D9D1';
   cEl.appendChild(cAxLine);
   // Stacked bars
   const cBarsDiv=document.createElement('div');
@@ -1822,11 +1825,11 @@ function renderBudget(){
     const g=document.createElement('div');
     g.style.cssText='flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px';
     const pvH=Math.max(totalH-fHx-tHx-tmH,0);
-    g.innerHTML='<div style="font-size:10px;font-weight:700;color:#1B4D1E;font-family:DM Mono,monospace;white-space:nowrap">'+fmtM(total)+'</div>'+
+    g.innerHTML='<div style="font-size:10px;font-weight:700;color:#0D5540;font-family:DM Mono,monospace;white-space:nowrap">'+fmtM(total)+'</div>'+
       '<div style="width:80%;display:flex;flex-direction:column">'+
-        '<div style="height:'+fHx+'px;background:#2D6A30;min-height:'+(f>0?2:0)+'px"></div>'+
-        '<div style="height:'+tHx+'px;background:#F5C200;min-height:'+(t>0?2:0)+'px"></div>'+
-        '<div style="height:'+tmH+'px;background:#2D8A6A;min-height:'+(tm>0?2:0)+'px"></div>'+
+        '<div style="height:'+fHx+'px;background:#1F6F55;min-height:'+(f>0?2:0)+'px"></div>'+
+        '<div style="height:'+tHx+'px;background:#FFE900;min-height:'+(t>0?2:0)+'px"></div>'+
+        '<div style="height:'+tmH+'px;background:#2E9A78;min-height:'+(tm>0?2:0)+'px"></div>'+
         '<div style="height:'+pvH+'px;background:#7B5EA7;border-radius:4px 4px 0 0;min-height:'+(pv>0?2:0)+'px"></div>'+
       '</div>';
     cBarsDiv.appendChild(g);
@@ -1837,7 +1840,7 @@ function renderBudget(){
   cYrDiv.style.cssText='position:absolute;left:'+(AXIS_W2+4)+'px;right:4px;top:'+(BAR_H2+4)+'px;display:flex;gap:8px';
   fTotals.forEach((f,i)=>{
     const lbl=document.createElement('div');
-    lbl.style.cssText='flex:1;text-align:center;font-size:11px;font-weight:600;color:#1B4D1E;font-family:DM Mono,monospace';
+    lbl.style.cssText='flex:1;text-align:center;font-size:11px;font-weight:600;color:#0D5540;font-family:DM Mono,monospace';
     lbl.textContent=PLAN_START+i;
     cYrDiv.appendChild(lbl);
   });
@@ -2012,12 +2015,12 @@ function renderPlannedFleet(){
       <td style="width:3%;text-align:center"><button class="expand-btn" data-id="${a.id}" data-type="${a.type}" data-band="yb-p-${a.id}" onclick="toggleRow(this,this.dataset.id,this.dataset.type,this.dataset.band)" title="Year band detail">▶</button></td>
       <td><span class="unit-id">${xe(a.name)}</span>${isOTR?'<span class="otr-tag">OTR</span>':''}${a.note?'<br><span style="font-size:9px;color:#c0392b;font-weight:600">&#9888; '+a.note+'</span>':''}</td>
       <td>${xe(a.store)}</td>
-      <td style="font-size:11px;color:#1B4D1E;font-weight:500">${xe(STORE_REGION[a.store]||'—')}</td>
+      <td style="font-size:11px;color:#0D5540;font-weight:500">${xe(STORE_REGION[a.store]||'—')}</td>
       <td style="font-size:11px">${xe(a.type)}</td>
       <td style="font-size:11px">${xe(a.mfr||'—')}</td>
       <td>${a.year}</td>
       <td style="font-family:'DM Mono',monospace;font-size:11px">${a.ageMo.toFixed(1)}</td>
-      <td><div class="mi-cell"><div class="mi-main" style="color:${miC}">${fmt(a.currentMiles)}</div><div class="mi-thresh">/ ${fmt(effMiles)}</div><div class="mi-bar-wrap"><div class="mi-bar-fill" style="width:${miPct}%;background:${ts.overMiles?'var(--red)':miPct>=80?'var(--amber)':'#1D9E75'}"></div></div></div></td>
+      <td><div class="mi-cell"><div class="mi-main" style="color:${miC}">${fmt(a.currentMiles)}</div><div class="mi-thresh">/ ${fmt(effMiles)}</div><div class="mi-bar-wrap"><div class="mi-bar-fill" style="width:${miPct}%;background:${ts.overMiles?'var(--red)':miPct>=80?'var(--amber)':'#2E9A78'}"></div></div></div></td>
       <td style="font-family:'DM Mono',monospace;font-weight:500"><span style="color:${a.cpm>2?'var(--red)':a.cpm>1?'var(--amber)':'var(--text)'}">$${a.cpm.toFixed(4)}</span></td>
       <td style="font-family:'DM Mono',monospace;font-size:11px">${(()=>{const s=SPEND_DATA[a.id];return s?'$'+Math.round(s.adjLifetime).toLocaleString():'—';})()}</td>
       <td style="font-family:'DM Mono',monospace;font-size:11px">${(()=>{const s=SPEND_DATA[a.id];return s?'$'+Math.round(s.avgMonthly).toLocaleString()+'/mo':'—';})()}</td>
@@ -2074,11 +2077,11 @@ function renderOtrFleet(){
       <td style="width:3%;text-align:center"><button class="expand-btn" data-id="${a.id}" data-type="${a.type}" data-band="yb-o-${a.id}" onclick="toggleRow(this,this.dataset.id,this.dataset.type,this.dataset.band)" title="Year band detail">▶</button></td>
       <td><span class="unit-id">${xe(a.name)}</span><span class="otr-tag">OTR</span>${a.note?`<br><span style="font-size:9px;color:#c0392b;font-weight:600">⚠ ${a.note}</span>`:``}</td>
       <td>${xe(a.store)}</td>
-      <td style="font-size:11px;color:#1B4D1E;font-weight:500">${xe(STORE_REGION[a.store]||'—')}</td>
+      <td style="font-size:11px;color:#0D5540;font-weight:500">${xe(STORE_REGION[a.store]||'—')}</td>
       <td style="font-size:11px">${xe(a.mfr||'—')}</td>
       <td>${a.year}</td>
       <td style="font-family:'DM Mono',monospace;font-size:11px">${a.ageMo.toFixed(1)}</td>
-      <td><div class="mi-cell"><div class="mi-main" style="color:${miC}">${fmt(a.currentMiles)}</div><div class="mi-thresh">/ ${fmt(effMiles)}</div><div class="mi-bar-wrap"><div class="mi-bar-fill" style="width:${miPct}%;background:${ts.overMiles?'var(--red)':miPct>=80?'var(--amber)':'#1D9E75'}"></div></div></div></td>
+      <td><div class="mi-cell"><div class="mi-main" style="color:${miC}">${fmt(a.currentMiles)}</div><div class="mi-thresh">/ ${fmt(effMiles)}</div><div class="mi-bar-wrap"><div class="mi-bar-fill" style="width:${miPct}%;background:${ts.overMiles?'var(--red)':miPct>=80?'var(--amber)':'#2E9A78'}"></div></div></div></td>
       <td style="font-family:'DM Mono',monospace;font-weight:500"><span style="color:${a.cpm>0.6?'var(--red)':a.cpm>0.45?'var(--amber)':'var(--text)'}">$${a.cpm.toFixed(4)}</span></td>
       <td style="font-family:'DM Mono',monospace;font-size:11px">${(()=>{const s=SPEND_DATA[a.id];return s?'$'+Math.round(s.adjLifetime).toLocaleString():'—';})()}</td>
       <td style="font-family:'DM Mono',monospace;font-size:11px">${(()=>{const s=SPEND_DATA[a.id];return s?'$'+Math.round(s.avgMonthly).toLocaleString()+'/mo':'—';})()}</td>
@@ -2187,7 +2190,7 @@ function renderCandidates(){
   const kpiEl=document.getElementById('cand-kpis');
   if(kpiEl){
     const fleets=['Forklift','Truck','OTR Truck','TMFL','Pickup/Van'];
-    const colors=['#1B4D1E','#b45309','#2D6A30','#2D8A6A','#7B5EA7'];
+    const colors=['#0D5540','#b45309','#1F6F55','#2E9A78','#7B5EA7'];
     const totalCost=data.reduce((s,c)=>s+c.replaceCost,0);
     kpiEl.innerHTML=fleets.map((fl,i)=>{
       const n=data.filter(c=>c.fleet===fl).length;
@@ -2198,17 +2201,17 @@ function renderCandidates(){
   const tbody=document.getElementById('cand-tbody');
   if(!tbody)return;
   tbody.innerHTML='';
-  const fleetColors={'Forklift':'#1B4D1E','Truck':'#b45309','OTR Truck':'#2D6A30','TMFL':'#2D8A6A','Pickup/Van':'#7B5EA7'};
+  const fleetColors={'Forklift':'#0D5540','Truck':'#b45309','OTR Truck':'#1F6F55','TMFL':'#2E9A78','Pickup/Van':'#7B5EA7'};
   data.forEach(c=>{
     const lc=Math.min(100,c.lc_pct);
-    const barColor=lc>=100?'var(--red)':lc>=90?'var(--amber)':'#1D9E75';
+    const barColor=lc>=100?'var(--red)':lc>=90?'var(--amber)':'#2E9A78';
     const tr=document.createElement('tr');
     tr.style.borderBottom='1px solid var(--border)';
     tr.innerHTML=`
       <td><span style="font-size:10px;font-weight:600;padding:2px 5px;border-radius:3px;background:${fleetColors[c.fleet]||'#666'};color:#fff">${c.fleet}</span></td>
       <td><span class="unit-id">${xe(c.id)}</span></td>
       <td style="font-size:11px">${xe(c.store)}</td>
-      <td style="font-size:11px;color:#1B4D1E;font-weight:500">${xe(c.region)}</td>
+      <td style="font-size:11px;color:#0D5540;font-weight:500">${xe(c.region)}</td>
       <td style="font-size:11px">${xe(c.type)}</td>
       <td style="font-size:11px;color:var(--muted)">${xe(c.mfr)}</td>
       <td style="font-family:'DM Mono',monospace;font-size:11px">${c.year}</td>
@@ -2245,8 +2248,8 @@ function downloadCandidatesCSV(){
 }
 
 const CF_FLEET_COLORS={
-  'Truck':'#F5C200','OTR Truck':'#2D6A30','Pickup/Van':'#7B5EA7',
-  'TMFL':'#2D8A6A','Forklift':'#1B4D1E','Combined':'#1a56a0'
+  'Truck':'#FFE900','OTR Truck':'#1F6F55','Pickup/Van':'#7B5EA7',
+  'TMFL':'#2E9A78','Forklift':'#0D5540','Combined':'#1a56a0'
 };
 const CF_MONTHS_LABELS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const CF_DELIVERY_LABELS={'Truck':'Jan 2027','OTR Truck':'Jan 2027','Pickup/Van':'Mar 2027','TMFL':'Apr 2027','Forklift':'May 2027'};
@@ -2346,8 +2349,8 @@ function initCashflow(){
       <div class="bkpi"><div class="bkpi-lbl">Total 2027 CAPEX</div><div class="bkpi-val" style="color:#1a56a0;font-size:20px">$${(totalCash/1e6).toFixed(2)}M</div></div>
       <div class="bkpi"><div class="bkpi-lbl">Year 1 Depreciation</div><div class="bkpi-val" style="font-size:20px">$${Math.round(yr1Dep/1000)}K</div></div>
       <div class="bkpi"><div class="bkpi-lbl">Net Book Value — End 2027</div><div class="bkpi-val" style="font-size:20px">$${(yr1NBV/1e6).toFixed(2)}M</div></div>
-      <div class="bkpi"><div class="bkpi-lbl">Truck / OTR — Jan 2027</div><div class="bkpi-val" style="color:#2D6A30;font-size:20px">$${((( fd['Truck']?.total_cost||0)+(fd['OTR Truck']?.total_cost||0))/1e6).toFixed(2)}M</div></div>
-      <div class="bkpi"><div class="bkpi-lbl">TMFL / Fork — Apr–May 2027</div><div class="bkpi-val" style="color:#1B4D1E;font-size:20px">$${(((fd['TMFL']?.total_cost||0)+(fd['Forklift']?.total_cost||0))/1e6).toFixed(2)}M</div></div>
+      <div class="bkpi"><div class="bkpi-lbl">Truck / OTR — Jan 2027</div><div class="bkpi-val" style="color:#1F6F55;font-size:20px">$${((( fd['Truck']?.total_cost||0)+(fd['OTR Truck']?.total_cost||0))/1e6).toFixed(2)}M</div></div>
+      <div class="bkpi"><div class="bkpi-lbl">TMFL / Fork — Apr–May 2027</div><div class="bkpi-val" style="color:#0D5540;font-size:20px">$${(((fd['TMFL']?.total_cost||0)+(fd['Forklift']?.total_cost||0))/1e6).toFixed(2)}M</div></div>
       <div class="bkpi"><div class="bkpi-lbl">Pickups &amp; Vans — Mar 2027</div><div class="bkpi-val" style="color:#7B5EA7;font-size:20px">$${((fd['Pickup/Van']?.total_cost||0)/1e6).toFixed(2)}M</div></div>
     `;
   }
@@ -2402,7 +2405,7 @@ function renderCashflow(){
   const thead=document.getElementById('cf-thead');
   const tbody=document.getElementById('cf-tbody');
   if(!thead||!tbody)return;
-  thead.innerHTML=`<tr style="background:#E4EDE4">
+  thead.innerHTML=`<tr style="background:#E1EDE8">
     <th style="width:10%;text-align:left;padding:7px 10px;font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Month</th>
     <th style="width:15%;text-align:right;padding:7px 10px;font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Cash Outflow</th>
     <th style="width:15%;text-align:right;padding:7px 10px;font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Monthly Depreciation</th>
@@ -2422,7 +2425,7 @@ function renderCashflow(){
       <td style="padding:7px 10px;text-align:right;font-family:'DM Mono',monospace;font-size:12px;color:${m.dep>0?'var(--text)':'var(--faint)'}">
         ${m.dep>0?'$'+(m.dep||0).toLocaleString():'—'}
       </td>
-      <td style="padding:7px 10px;text-align:right;font-family:'DM Mono',monospace;font-size:12px;font-weight:600;color:#1B4D1E">$${(m.nbv||0).toLocaleString()}</td>
+      <td style="padding:7px 10px;text-align:right;font-family:'DM Mono',monospace;font-size:12px;font-weight:600;color:#0D5540">$${(m.nbv||0).toLocaleString()}</td>
     `;
     tbody.appendChild(tr);
   });
@@ -2431,12 +2434,12 @@ function renderCashflow(){
   const totDep=yr2027.reduce((s,m)=>s+(m.dep||0),0);
   const lastMo=yr2027[11]||{cum_dep:0,nbv:0};
   const totTr=document.createElement('tr');
-  totTr.style.cssText='background:#E4EDE4;font-weight:700;border-top:2px solid #2D6A30';
+  totTr.style.cssText='background:#E1EDE8;font-weight:700;border-top:2px solid #1F6F55';
   totTr.innerHTML=`
-    <td style="padding:8px 10px;font-size:12px;color:#1B4D1E;font-weight:700">2027 Total</td>
+    <td style="padding:8px 10px;font-size:12px;color:#0D5540;font-weight:700">2027 Total</td>
     <td style="padding:8px 10px;text-align:right;font-family:'DM Mono',monospace;font-size:12px;font-weight:700;color:#c0392b">$${totCash.toLocaleString()}</td>
     <td style="padding:8px 10px;text-align:right;font-family:'DM Mono',monospace;font-size:12px;font-weight:700">$${totDep.toLocaleString()}</td>
-    <td style="padding:8px 10px;text-align:right;font-family:'DM Mono',monospace;font-size:12px;font-weight:700;color:#1B4D1E">$${(lastMo.nbv||0).toLocaleString()}</td>
+    <td style="padding:8px 10px;text-align:right;font-family:'DM Mono',monospace;font-size:12px;font-weight:700;color:#0D5540">$${(lastMo.nbv||0).toLocaleString()}</td>
   `;
   tbody.appendChild(totTr);
 }
