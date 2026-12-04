@@ -2183,7 +2183,9 @@ function buildCandidates2027(){
     const exp=getTmflLcExposure(a).pct;
     out.push({fleet:'TMFL',id:a.id,store:a.store,region:STORE_REGION[a.store]||'—',
       type:a.type,mfr:a.mfr||'—',year:a.year,ageMo:a.ageMo,
-      measure:(a.miles>0?a.miles.toFixed(0)+' hrs':'Pending')+(a.estCarrierMi>0?' · ~'+Math.round(a.estCarrierMi).toLocaleString()+' carrier mi':''),
+      measure:a.miles>0?a.miles.toFixed(0)+' hrs':'Pending',
+      measure2Over:a.estCarrierMi>=TMFL_CARRIER_MI_LC,
+      measure2:a.estCarrierMi>0?'~'+Math.round(a.estCarrierMi).toLocaleString()+' / '+TMFL_CARRIER_MI_LC.toLocaleString()+' carrier mi':'',
       threshold:'4,000 hrs / 10 yr / 250K carrier mi',lc_pct:exp,
       cost_rate:a.cph>0?'$'+a.cph.toFixed(2)+'/hr':'—',
       replaceCost:a.rightSized?0:(a.replaceCost||82000),
@@ -2275,7 +2277,7 @@ function renderCandidates(){
       <td style="font-size:11px;color:var(--muted)">${xe(c.mfr)}</td>
       <td style="font-family:'DM Mono',monospace;font-size:11px">${c.year}</td>
       <td style="font-family:'DM Mono',monospace;font-size:11px">${c.ageMo}</td>
-      <td style="font-size:11px"><span style="font-family:'DM Mono',monospace">${xe(c.measure)}</span><br><span style="font-size:9px;color:var(--muted)">${xe(c.threshold)}</span></td>
+      <td style="font-size:11px"><span style="font-family:'DM Mono',monospace">${xe(c.measure)}</span>${c.measure2?`<br><span style="font-family:'DM Mono',monospace;color:${c.measure2Over?'#c0392b':'inherit'}">${xe(c.measure2)}</span>`:''}<br><span style="font-size:9px;color:var(--muted)">${xe(c.threshold)}</span></td>
       <td><div style="font-size:11px;font-weight:700;color:${lc>=100?'var(--red)':lc>=90?'var(--amber)':'var(--text)'}">${c.lc_pct}%</div><div style="height:4px;background:#eee;border-radius:2px;margin-top:2px"><div style="width:${lc}%;height:4px;background:${barColor};border-radius:2px"></div></div></td>
       <td style="font-family:'DM Mono',monospace;font-size:11px">${xe(c.cost_rate)}</td>
       <td style="font-family:'DM Mono',monospace;font-size:11px;font-weight:600">$${c.replaceCost.toLocaleString()}</td>
@@ -2298,7 +2300,7 @@ function downloadCandidatesCSV(){
     return true;
   });
   const headers=['Fleet','Unit','Store','Region','Type','Manufacturer','Year','Age (mo)','Current Measure','Threshold','LC Exposure %','Cost Rate','Replace Cost','Status','Note'];
-  const rows=data.map(c=>[c.fleet,c.id,c.store,c.region,c.type,c.mfr,c.year,c.ageMo,c.measure,c.threshold,c.lc_pct+'%',c.cost_rate,'$'+c.replaceCost.toLocaleString(),c.status,c.note||'']);
+  const rows=data.map(c=>[c.fleet,c.id,c.store,c.region,c.type,c.mfr,c.year,c.ageMo,c.measure+(c.measure2?' | '+c.measure2:''),c.threshold,c.lc_pct+'%',c.cost_rate,'$'+c.replaceCost.toLocaleString(),c.status,c.note||'']);
   const csv=[headers,...rows].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
   const a=document.createElement('a');
   a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
