@@ -719,6 +719,7 @@ let forkPg=0,forkFiltered=[...FORKS],forkSortKey='score',forkSortDir=-1;
 let truckPg=0,truckFiltered=[...TRUCKS],truckSortKey='yr-asc',truckSortDir=1;
 
 function xe(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function noteIcon(n){if(!n)return '';const q=xe(n).replace(/"/g,'&quot;');return ` <span title="${q}" aria-label="${q}" tabindex="0" style="cursor:help;color:#c0392b;font-size:13px;line-height:1;white-space:nowrap">&#9888;</span>`;}
 function fmt(n,d=0){return Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
 function fmtDC(v){return v>0?'$'+Math.round(v).toLocaleString()+'/yr':'—';}
 function fmtM(v){return v>=1e6?'$'+(v/1e6).toFixed(2)+'M':'$'+(v/1000).toFixed(0)+'K';}
@@ -1327,7 +1328,7 @@ function renderForkFleet(){
     const tr=document.createElement('tr');
     tr.innerHTML=`
       <td style="width:3%;text-align:center"><button class="expand-btn" data-id="${a.id}" data-type="${a.type}" data-band="yb-f-${a.id}" onclick="toggleRow(this,this.dataset.id,this.dataset.type,this.dataset.band)" title="Year band detail">▶</button></td>
-      <td><span class="unit-id">${xe(a.name)}</span>${a.note?`<br><span style="font-size:9px;color:#c0392b;font-weight:600">⚠ ${xe(a.note)}</span>`:``}</td>
+      <td><span class="unit-id">${xe(a.name)}</span>${noteIcon(a.note)}</td>
       <td>${xe(a.store)}</td>
       <td style="font-size:11px;color:#0D5540;font-weight:500">${xe(STORE_REGION[a.store]||'—')}</td>
       <td style="font-size:11px">${xe(a.type)}</td><td>${a.year}</td>
@@ -1425,7 +1426,7 @@ function renderTruckFleet(){
     const tr=document.createElement('tr');
     tr.innerHTML=`
       <td style="width:3%;text-align:center"><button class="expand-btn" data-id="${a.id}" data-type="${a.type}" data-band="yb-t-${a.id}" onclick="toggleRow(this,this.dataset.id,this.dataset.type,this.dataset.band)" title="Year band detail">▶</button></td>
-      <td><span class="unit-id">${xe(a.name)}</span>${isOTR?'<span class="otr-tag">OTR</span>':''}${a.note?`<br><span style="font-size:9px;color:#c0392b;font-weight:600">⚠ ${xe(a.note)}</span>`:``}</td>
+      <td><span class="unit-id">${xe(a.name)}</span>${isOTR?'<span class="otr-tag">OTR</span>':''}${noteIcon(a.note)}</td>
       <td>${xe(a.store)}</td>
       <td style="font-size:11px;color:#0D5540;font-weight:500">${xe(STORE_REGION[a.store]||'—')}</td>
       <td style="font-size:11px">${xe(a.type)}</td><td style="font-size:11px">${xe(a.mfr)}</td>
@@ -2039,7 +2040,7 @@ function renderPlannedFleet(){
     tr.style.borderBottom='1px solid var(--border)';
     tr.innerHTML=`
       <td style="width:3%;text-align:center"><button class="expand-btn" data-id="${a.id}" data-type="${a.type}" data-band="yb-p-${a.id}" onclick="toggleRow(this,this.dataset.id,this.dataset.type,this.dataset.band)" title="Year band detail">▶</button></td>
-      <td><span class="unit-id">${xe(a.name)}</span>${isOTR?'<span class="otr-tag">OTR</span>':''}${a.note?'<br><span style="font-size:9px;color:#c0392b;font-weight:600">&#9888; '+a.note+'</span>':''}</td>
+      <td><span class="unit-id">${xe(a.name)}</span>${isOTR?'<span class="otr-tag">OTR</span>':''}${noteIcon(a.note)}</td>
       <td>${xe(a.store)}</td>
       <td style="font-size:11px;color:#0D5540;font-weight:500">${xe(STORE_REGION[a.store]||'—')}</td>
       <td style="font-size:11px">${xe(a.type)}</td>
@@ -2101,7 +2102,7 @@ function renderOtrFleet(){
     tr.style.borderBottom='1px solid var(--border)';
     tr.innerHTML=`
       <td style="width:3%;text-align:center"><button class="expand-btn" data-id="${a.id}" data-type="${a.type}" data-band="yb-o-${a.id}" onclick="toggleRow(this,this.dataset.id,this.dataset.type,this.dataset.band)" title="Year band detail">▶</button></td>
-      <td><span class="unit-id">${xe(a.name)}</span><span class="otr-tag">OTR</span>${a.note?`<br><span style="font-size:9px;color:#c0392b;font-weight:600">⚠ ${a.note}</span>`:``}</td>
+      <td><span class="unit-id">${xe(a.name)}</span><span class="otr-tag">OTR</span>${noteIcon(a.note)}</td>
       <td>${xe(a.store)}</td>
       <td style="font-size:11px;color:#0D5540;font-weight:500">${xe(STORE_REGION[a.store]||'—')}</td>
       <td style="font-size:11px">${xe(a.mfr||'—')}</td>
@@ -2251,7 +2252,7 @@ function renderCandidates(){
       <td style="font-family:'DM Mono',monospace;font-size:11px">${xe(c.cost_rate)}</td>
       <td style="font-family:'DM Mono',monospace;font-size:11px;font-weight:600">$${c.replaceCost.toLocaleString()}</td>
       <td><span class="badge ${c.status.includes('Ordered')?'badge-blue':'badge-red'}">${xe(c.status)}</span></td>
-      <td style="font-size:10px;color:${c.note?'#c0392b':'var(--faint)'}">${c.note?'⚠ '+xe(c.note):'—'}</td>
+      <td style="font-size:10px;color:${c.note?'#c0392b':'var(--faint)'}">${c.note?noteIcon(c.note):'—'}</td>
     `;
     tbody.appendChild(tr);
   });
