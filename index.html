@@ -2183,8 +2183,8 @@ function buildCandidates2027(){
     const exp=getTmflLcExposure(a).pct;
     out.push({fleet:'TMFL',id:a.id,store:a.store,region:STORE_REGION[a.store]||'—',
       type:a.type,mfr:a.mfr||'—',year:a.year,ageMo:a.ageMo,
-      measure:a.miles>0?a.miles.toFixed(0)+' hrs':'Pending',
-      threshold:'4,000 hrs / 10 yr / 250K mi',lc_pct:exp,
+      measure:(a.miles>0?a.miles.toFixed(0)+' hrs':'Pending')+(a.estCarrierMi>0?' · ~'+Math.round(a.estCarrierMi).toLocaleString()+' carrier mi':''),
+      threshold:'4,000 hrs / 10 yr / 250K carrier mi',lc_pct:exp,
       cost_rate:a.cph>0?'$'+a.cph.toFixed(2)+'/hr':'—',
       replaceCost:a.rightSized?0:(a.replaceCost||82000),
       status:a.rightSized?'Removed – Right-Sizing':'Replace Now',note:a.note||''});
