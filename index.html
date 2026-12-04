@@ -1714,13 +1714,13 @@ function renderBudget(){
   const tPeakY=tb[tTotals.indexOf(Math.max(...tTotals))].year;
 
   document.getElementById('fork-bkpis').innerHTML=`
-    <div class="bkpi"><div class="bkpi-lbl">${PLAN_START} (first plan year)</div><div class="bkpi-val red">${fb[0].assets.length} units</div></div>
+    <div class="bkpi"><div class="bkpi-lbl">${PLAN_START} (first plan year)</div><div class="bkpi-val red">${fb[0].assets.filter(a=>!a.rightSized).length} units</div></div>
     <div class="bkpi"><div class="bkpi-lbl">${PLAN_START} cost</div><div class="bkpi-val red">${fmtM(fTotals[0])}</div></div>
     <div class="bkpi"><div class="bkpi-lbl">Peak year</div><div class="bkpi-val">${fPeakY}</div></div>
     <div class="bkpi"><div class="bkpi-lbl">Plan total (${PLAN_START}-${PLAN_END})</div><div class="bkpi-val blue">${fmtM(fTotal)}</div></div>`;
 
   document.getElementById('truck-bkpis').innerHTML=`
-    <div class="bkpi"><div class="bkpi-lbl">${PLAN_START} (first plan year)</div><div class="bkpi-val red">${tb[0].assets.length} units</div></div>
+    <div class="bkpi"><div class="bkpi-lbl">${PLAN_START} (first plan year)</div><div class="bkpi-val red">${tb[0].assets.filter(a=>!a.rightSized).length} units</div></div>
     <div class="bkpi"><div class="bkpi-lbl">${PLAN_START} cost</div><div class="bkpi-val red">${fmtM(tTotals[0])}</div></div>
     <div class="bkpi"><div class="bkpi-lbl">Peak year</div><div class="bkpi-val">${tPeakY}</div></div>
     <div class="bkpi"><div class="bkpi-lbl">Plan total (${PLAN_START}-${PLAN_END})</div><div class="bkpi-val blue">${fmtM(tTotal)}</div></div>`;
@@ -1728,13 +1728,13 @@ function renderBudget(){
   const pvPeakY=pvb[pvTotals.indexOf(Math.max(...pvTotals))].year;
   const tmflBkpis=document.getElementById('tmfl-bkpis');
   if(tmflBkpis)tmflBkpis.innerHTML=`
-    <div class="bkpi"><div class="bkpi-lbl">${PLAN_START} (first plan year)</div><div class="bkpi-val red">${tmflb[0].assets.length} units</div></div>
+    <div class="bkpi"><div class="bkpi-lbl">${PLAN_START} (first plan year)</div><div class="bkpi-val red">${tmflb[0].assets.filter(a=>!a.rightSized).length} units</div></div>
     <div class="bkpi"><div class="bkpi-lbl">${PLAN_START} cost</div><div class="bkpi-val red">${fmtM(tmflTotals[0])}</div></div>
     <div class="bkpi"><div class="bkpi-lbl">Peak year</div><div class="bkpi-val">${tmflPeakY}</div></div>
     <div class="bkpi"><div class="bkpi-lbl">Plan total (${PLAN_START}-${PLAN_END})</div><div class="bkpi-val blue">${fmtM(tmflTotal)}</div></div>`;
   const pvBkpis=document.getElementById('pv-bkpis');
   if(pvBkpis)pvBkpis.innerHTML=`
-    <div class="bkpi"><div class="bkpi-lbl">${PLAN_START} (first plan year)</div><div class="bkpi-val red">${pvb[0].assets.length} units</div></div>
+    <div class="bkpi"><div class="bkpi-lbl">${PLAN_START} (first plan year)</div><div class="bkpi-val red">${pvb[0].assets.filter(a=>!a.rightSized).length} units</div></div>
     <div class="bkpi"><div class="bkpi-lbl">${PLAN_START} cost</div><div class="bkpi-val red">${fmtM(pvTotals[0])}</div></div>
     <div class="bkpi"><div class="bkpi-lbl">Peak year</div><div class="bkpi-val">${pvPeakY}</div></div>
     <div class="bkpi"><div class="bkpi-lbl">Plan total (${PLAN_START}-${PLAN_END})</div><div class="bkpi-val blue">${fmtM(pvTotal)}</div></div>`;
@@ -1983,10 +1983,10 @@ function renderBudget(){
     const combCost=fr.cost+tb[i].cost+(tmflb[i]?tmflb[i].cost:0)+(pvb[i]?pvb[i].cost:0);
     const isFirst=fr.year===PLAN_START;
     tr.innerHTML=`<td style="font-family:'DM Mono',monospace;font-weight:600;${isFirst?'color:var(--red)':''}">${fr.year}${isFirst?' ★':''}</td>
-      <td>${fr.assets.length} units</td><td style="font-family:'DM Mono',monospace">$${fmt(Math.round(fr.cost))}</td>
-      <td>${tb[i].assets.length} units</td><td style="font-family:'DM Mono',monospace">$${fmt(Math.round(tb[i].cost))}</td>
-      <td>${tmflb[i]?tmflb[i].assets.length:0} units</td><td style="font-family:'DM Mono',monospace">$${fmt(Math.round(tmflb[i]?tmflb[i].cost:0))}</td>
-      <td>${pvb[i]?pvb[i].assets.length:0} units</td><td style="font-family:'DM Mono',monospace">$${fmt(Math.round(pvb[i]?pvb[i].cost:0))}</td>
+      <td>${fr.assets.filter(a=>!a.rightSized).length} units</td><td style="font-family:'DM Mono',monospace">$${fmt(Math.round(fr.cost))}</td>
+      <td>${tb[i].assets.filter(a=>!a.rightSized).length} units</td><td style="font-family:'DM Mono',monospace">$${fmt(Math.round(tb[i].cost))}</td>
+      <td>${tmflb[i]?tmflb[i].assets.filter(a=>!a.rightSized).length:0} units</td><td style="font-family:'DM Mono',monospace">$${fmt(Math.round(tmflb[i]?tmflb[i].cost:0))}</td>
+      <td>${pvb[i]?pvb[i].assets.filter(a=>!a.rightSized).length:0} units</td><td style="font-family:'DM Mono',monospace">$${fmt(Math.round(pvb[i]?pvb[i].cost:0))}</td>
       <td style="font-family:'DM Mono',monospace;font-weight:600">$${fmt(Math.round(combCost))}</td>`;
     tbody.appendChild(tr);
   });
@@ -2223,10 +2223,10 @@ function renderCandidates(){
     const colors=['#0D5540','#b45309','#1F6F55','#2E9A78','#7B5EA7'];
     const totalCost=data.reduce((s,c)=>s+c.replaceCost,0);
     kpiEl.innerHTML=fleets.map((fl,i)=>{
-      const n=data.filter(c=>c.fleet===fl).length;
+      const n=data.filter(c=>c.fleet===fl&&!(c.status==='Removed – Right-Sizing')).length;
       const cost=data.filter(c=>c.fleet===fl).reduce((s,c)=>s+c.replaceCost,0);
       return n>0?`<div class="bkpi" style="border-top:3px solid ${colors[i]}"><div class="bkpi-lbl">${fl}</div><div class="bkpi-val" style="font-size:18px;color:${colors[i]}">${n} units</div><div style="font-size:11px;color:var(--muted)">$${Math.round(cost/1000)}K</div></div>`:'';
-    }).join('')+`<div class="bkpi" style="border-top:3px solid #1a56a0"><div class="bkpi-lbl">Total 2027 CAPEX</div><div class="bkpi-val" style="font-size:18px;color:#1a56a0">${data.length} units</div><div style="font-size:11px;color:var(--muted)">$${(totalCost/1e6).toFixed(2)}M</div></div>`;
+    }).join('')+`<div class="bkpi" style="border-top:3px solid #1a56a0"><div class="bkpi-lbl">Total 2027 CAPEX</div><div class="bkpi-val" style="font-size:18px;color:#1a56a0">${data.filter(c=>!(c.status==='Removed – Right-Sizing')).length} units</div><div style="font-size:11px;color:var(--muted)">$${(totalCost/1e6).toFixed(2)}M</div></div>`;
   }
   const tbody=document.getElementById('cand-tbody');
   if(!tbody)return;
@@ -2255,7 +2255,7 @@ function renderCandidates(){
     `;
     tbody.appendChild(tr);
   });
-  document.getElementById('cand-count').textContent=data.length+' units shown · $'+(data.reduce((s,c)=>s+c.replaceCost,0)/1e6).toFixed(2)+'M total replacement cost';
+  document.getElementById('cand-count').textContent=data.filter(c=>!(c.status==='Removed – Right-Sizing')).length+' units'+(data.some(c=>c.status==='Removed – Right-Sizing')?' (+'+data.filter(c=>c.status==='Removed – Right-Sizing').length+' removed – right-sizing at $0)':'')+' shown · $'+(data.reduce((s,c)=>s+c.replaceCost,0)/1e6).toFixed(2)+'M total replacement cost';
 }
 
 function downloadCandidatesCSV(){
@@ -2350,7 +2350,7 @@ function buildCashflowData(){
       cumDep+=dep;
       months.push({cash_out:Math.round(cashOut),dep:Math.round(dep),cum_dep:Math.round(cumDep),nbv:Math.round(Math.max(0,total-cumDep))});
     }
-    fd[fleet]={months,total_cost:total,n_units:assets.length,delivery_mo:delMo,dep_life:depLife,monthly_dep:monthlyDep,config:{delivery_mo:delMo+1,dep_life:depLife}};
+    fd[fleet]={months,total_cost:total,n_units:assets.filter(a=>a.cost>0).length,delivery_mo:delMo,dep_life:depLife,monthly_dep:monthlyDep,config:{delivery_mo:delMo+1,dep_life:depLife}};
   });
 
   // Combined rollup
