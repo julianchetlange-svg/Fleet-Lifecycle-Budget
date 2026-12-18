@@ -273,6 +273,10 @@ tbody tr:hover{background:#EEF7F3}
 
   <div id="otr-fleet-section" style="display:none">
     <div style="margin-bottom:12px;font-size:12px;color:var(--muted)">Tractor TA units operating OTR routes at distribution stores 353, 355, 356, 359, and 450. Benchmarked against OTR fleet average CPM of $0.3591/mi.</div>
+    <div class="filter-bar" style="margin-bottom:10px">
+      <label>Store</label><select id="otrf-store" onchange="otrFilter()"><option value="">All</option></select>
+      <label>Search</label><input type="text" id="otrf-q" placeholder="Unit # or store…" oninput="otrFilter()" style="width:140px">
+    </div>
     <div class="table-wrap">
       <table style="table-layout:fixed;width:100%">
         <thead><tr>
@@ -304,6 +308,10 @@ tbody tr:hover{background:#EEF7F3}
 
   <div id="tmfl-fleet-section" style="display:none">
     <div style="margin-bottom:10px;font-size:12px;color:var(--muted)">Truck Mounted Forklifts — Lifecycle: 4,000 hrs / 10 yr / 250,000 carrier miles (est. from host truck avg). Hour meter data pending upload.</div>
+    <div class="filter-bar" style="margin-bottom:10px">
+      <label>Store</label><select id="tmf-store" onchange="tmflFilter()"><option value="">All</option></select>
+      <label>Search</label><input type="text" id="tmf-q" placeholder="Unit # or store…" oninput="tmflFilter()" style="width:140px">
+    </div>
     <div class="table-wrap">
       <table style="table-layout:fixed;width:100%">
         <thead><tr>
@@ -335,6 +343,10 @@ tbody tr:hover{background:#EEF7F3}
 
   <div id="pv-fleet-section" style="display:none">
     <div style="margin-bottom:10px;font-size:12px;color:var(--muted)">Pickups &amp; Cargo Vans — Lifecycle: 150,000 miles (250K diesel 1-ton) / 10 yr cap. Minimum 1 per store.</div>
+    <div class="filter-bar" style="margin-bottom:10px">
+      <label>Store</label><select id="pvf-store" onchange="pvFilter()"><option value="">All</option></select>
+      <label>Search</label><input type="text" id="pvf-q" placeholder="Unit # or store…" oninput="pvFilter()" style="width:140px">
+    </div>
     <div class="table-wrap">
       <table style="table-layout:fixed;width:100%">
         <thead><tr>
@@ -1545,6 +1557,13 @@ let tmflPg=0;
 function tmflPage(dir){tmflPg=Math.max(0,tmflPg+dir);renderTmflFleet();}
 let pvPg=0;
 function pvPage(dir){pvPg=Math.max(0,pvPg+dir);renderPvFleet();}
+function regFilterOk(a,px){const e=document.getElementById(px+'-store'),q=document.getElementById(px+'-q');const s=e?e.value:'',qq=((q&&q.value)||'').trim().toLowerCase();
+  if(s&&String(a.store)!==s)return false;
+  if(qq&&!String(a.name||a.id).toLowerCase().includes(qq)&&!String(a.id).toLowerCase().includes(qq)&&!String(a.store).toLowerCase().includes(qq))return false;return true;}
+function regFillStores(px,list){const e=document.getElementById(px+'-store');if(!e||e.options.length>1)return;[...new Set(list.map(a=>String(a.store)))].sort((a,b)=>a-b).forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent='Store '+s;e.appendChild(o);});}
+function tmflFilter(){tmflPg=0;renderTmflFleet();}
+function pvFilter(){pvPg=0;renderPvFleet();}
+function otrFilter(){otrPg=0;renderOtrFleet();}
 
 function getTmflLcExposure(a){
   const agePct=Math.min(100,(a.ageMo/(TMFL_AGE_LC*12))*100);
@@ -1601,7 +1620,8 @@ function getPvPrio(a){
 }
 
 function renderTmflFleet(){
-  let data=[...TMFLS];
+  regFillStores('tmf',TMFLS);
+  let data=TMFLS.filter(a=>regFilterOk(a,'tmf'));
   data.sort((a,b)=>{const pya=getTmflProjYr(a),pyb=getTmflProjYr(b);if(pya!==pyb)return pya-pyb;return getTmflLcExposure(b).pct-getTmflLcExposure(a).pct;});
   const tbody=document.getElementById('tmfl-tbody');if(!tbody)return;
   tbody.innerHTML='';
@@ -1646,7 +1666,8 @@ function renderTmflFleet(){
 }
 
 function renderPvFleet(){
-  let data=[...PICKUPS];
+  regFillStores('pvf',PICKUPS);
+  let data=PICKUPS.filter(a=>regFilterOk(a,'pvf'));
   data.sort((a,b)=>{const pya=getPvProjYr(a),pyb=getPvProjYr(b);if(pya!==pyb)return pya-pyb;return getPvLcExposure(b).pct-getPvLcExposure(a).pct;});
   const tbody=document.getElementById('pv-tbody');if(!tbody)return;
   tbody.innerHTML='';
@@ -2074,7 +2095,9 @@ function otrPage(dir){otrPg=Math.max(0,otrPg+dir);renderOtrFleet();}
 
 function renderOtrFleet(){
   const OTR_STORES_SET=new Set(['353','355','356','359','450']);
-  let data=TRUCKS.filter(a=>a.type==='Tractor TA'&&OTR_STORES_SET.has(a.store)&&!a.plannedReplacement&&a.ageMo>=72); // 6yr min for OTR
+  const otrAll=TRUCKS.filter(a=>a.type==='Tractor TA'&&OTR_STORES_SET.has(a.store)&&!a.plannedReplacement&&a.ageMo>=72); // 6yr min for OTR
+  regFillStores('otrf',otrAll);
+  let data=otrAll.filter(a=>regFilterOk(a,'otrf'));
   // Sort: LC Year → Economic Priority
   data.sort((a,b)=>{
     const pya=truckProjYr(a),pyb=truckProjYr(b);
